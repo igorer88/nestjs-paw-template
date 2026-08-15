@@ -268,6 +268,14 @@ import { AnotherModule } from '../another.module'
 - Swagger documentation auto-generated at `/docs`
 - Use `@ApiProperty`, `@ApiOperation`, `@ApiResponse`, `@ApiTags` on controllers and DTOs
 
+### Request-ID
+
+- Every HTTP request/response carries the standard `X-Request-Id` header as the correlation id
+- Reuse an inbound `x-request-id`/`x-correlation-id`; generate a UUID otherwise
+- Echo the same id back as `x-request-id` on every response
+- Expose `X-Request-Id` via CORS so cross-origin clients can read the echo
+- Log the id on every line for the request to correlate app, API, and DB logs
+
 ---
 
 ## Development Workflow
